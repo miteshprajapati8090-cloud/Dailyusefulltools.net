@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator.net Clone - Online Calculators</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .logo span {
+            color: #3498db;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #3498db;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            opacity: 0.9;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 30px auto 0;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-box button:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        /* Calculators Section */
+        .calculators-section {
+            flex: 2;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .calculator-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 25px;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .tab:first-child {
+            border-radius: 5px 0 0 0;
+        }
+        
+        .tab:last-child {
+            border-radius: 0 5px 0 0;
+        }
+        
+        .tab.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .calculator-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            min-height: 400px;
+        }
+        
+        .calculator {
+            display: none;
+        }
+        
+        .calculator.active {
+            display: block;
+        }
+        
+        .calc-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .calc-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .input-group input, .input-group select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .calc-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .calc-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-secondary {
+            background-color: #ecf0f1;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #dde4e6;
+        }
+        
+        .calc-result {
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .result-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .result-value {
+            font-size: 1.8rem;
+            color: #3498db;
+            font-weight: 700;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            flex: 1;
+        }
+        
+        .popular-calculators, .recent-calculators {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .calc-list {
+            list-style: none;
+        }
+        
+        .calc-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .calc-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .calc-list li a {
+            text-decoration: none;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+        
+        .calc-list li a:hover {
+            color: #2980b9;
+        }
+        
+        .calc-list li a i {
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links li a:hover {
+            color: #3498db;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .calculator-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                text-align: center;
+                min-width: 120px;
+            }
+            
+            .calc-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 40px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .calculator-container {
+                padding: 20px;
+            }
+            
+            .calc-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Calculator<span>.net</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-calculator"></i> Calculators</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Online Calculators for Everyday Problems</h1>
+            <p>Free and easy-to-use calculators for finance, health, math, and more. Solve problems in seconds with our accurate tools.</p>
+            <div class="search-box">
+                <input type="text" placeholder="Search for a calculator (e.g., mortgage, BMI, percentage)">
+                <button><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Calculators Section -->
+        <section class="calculators-section">
+            <h2 class="section-title">Popular Calculators</h2>
+            
+            <div class="calculator-tabs">
+                <div class="tab active" data-tab="bmi">BMI Calculator</div>
+                <div class="tab" data-tab="loan">Loan Calculator</div>
+                <div class="tab" data-tab="tax">Tax Calculator</div>
+                <div class="tab" data-tab="conversion">Conversion</div>
+            </div>
+            
+            <div class="calculator-container">
+                <!-- BMI Calculator -->
+                <div class="calculator active" id="bmi-calc">
+                    <h3 class="calc-title">Body Mass Index (BMI) Calculator</h3>
+                    <p>Calculate your body mass index based on height and weight.</p>
+                    
+                    <div class="calc-inputs">
+                        <div class="input-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" placeholder="Enter height in cm" value="175">
+                        </div>
+                        <div class="input-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="Enter weight in kg" value="70">
+                        </div>
+                        <div class="input-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" placeholder="Enter age" value="30">
+                        </div>
+                        <div class="input-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="calc-buttons">
+                        <button class="calc-btn btn-primary" id="calculate-bmi">Calculate BMI</button>
+                        <button class="calc-btn btn-secondary" id="reset-bmi">Reset</button>
+                    </div>
+                    
+                    <div class="calc-result">
+                        <div class="result-title">Your BMI Result</div>
+                        <div class="result-value" id="bmi-result">22.86</div>
+                        <div id="bmi-category">Normal weight</div>
+                    </div>
+                </div>
+                
+                <!-- Loan Calculator -->
+                <div class="calculator" id="loan-calc">
+                    <h3 class="calc-title">Loan Calculator</h3>
+                    <p>Calculate your monthly loan payment and total interest.</p>
+                    
+                    <div class="calc-inputs">
+                        <div class="input-group">
+                            <label for="loan-amount">Loan Amount ($)</label>
+                            <input type="number" id="loan-amount" placeholder="Enter loan amount" value="25000">
+                        </div>
+                        <div class="input-group">
+                            <label for="interest-rate">Interest Rate (%)</label>
+                            <input type="number" id="interest-rate" placeholder="Enter interest rate" value="5.5" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="loan-term">Loan Term (years)</label>
+                            <input type="number" id="loan-term" placeholder="Enter loan term" value="5">
+                        </div>
+                    </div>
+                    
+                    <div class="calc-buttons">
+                        <button class="calc-btn btn-primary" id="calculate-loan">Calculate Payment</button>
+                        <button class="calc-btn btn-secondary" id="reset-loan">Reset</button>
+                    </div>
+                    
+                    <div class="calc-result">
+                        <div class="result-title">Monthly Payment</div>
+                        <div class="result-value" id="loan-result">$477.18</div>
+                        <div>Total Interest: <span id="total-interest">$3,630.80</span></div>
+                        <div>Total Payment: <span id="total-payment">$28,630.80</span></div>
+                    </div>
+                </div>
+                
+                <!-- Tax Calculator -->
+                <div class="calculator" id="tax-calc">
+                    <h3 class="calc-title">Income Tax Calculator</h3>
+                    <p>Estimate your income tax based on your annual income.</p>
+                    
+                    <div class="calc-inputs">
+                        <div class="input-group">
+                            <label for="income">Annual Income ($)</label>
+                            <input type="number" id="income" placeholder="Enter annual income" value="60000">
+                        </div>
+                        <div class="input-group">
+                            <label for="filing-status">Filing Status</label>
+                            <select id="filing-status">
+                                <option value="single">Single</option>
+                                <option value="married">Married Filing Jointly</option>
+                                <option value="separate">Married Filing Separately</option>
+                                <option value="head">Head of Household</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="state">State</label>
+                            <select id="state">
+                                <option value="none">No State Tax</option>
+                                <option value="ca">California</option>
+                                <option value="ny">New York</option>
+                                <option value="tx">Texas</option>
+                                <option value="fl">Florida</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="calc-buttons">
+                        <button class="calc-btn btn-primary" id="calculate-tax">Calculate Tax</button>
+                        <button class="calc-btn btn-secondary" id="reset-tax">Reset</button>
+                    </div>
+                    
+                    <div class="calc-result">
+                        <div class="result-title">Estimated Tax</div>
+                        <div class="result-value" id="tax-result">$8,949.50</div>
+                        <div>Effective Tax Rate: <span id="tax-rate">14.92%</span></div>
+                        <div>After-tax Income: <span id="after-tax">$51,050.50</span></div>
+                    </div>
+                </div>
+                
+                <!-- Conversion Calculator -->
+                <div class="calculator" id="conversion-calc">
+                    <h3 class="calc-title">Unit Conversion Calculator</h3>
+                    <p>Convert between different units of measurement.</p>
+                    
+                    <div class="calc-inputs">
+                        <div class="input-group">
+                            <label for="conversion-type">Conversion Type</label>
+                            <select id="conversion-type">
+                                <option value="length">Length</option>
+                                <option value="weight">Weight</option>
+                                <option value="temperature">Temperature</option>
+                                <option value="volume">Volume</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="from-unit">From Unit</label>
+                            <select id="from-unit">
+                                <option value="meters">Meters</option>
+                                <option value="feet">Feet</option>
+                                <option value="inches">Inches</option>
+                                <option value="miles">Miles</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="to-unit">To Unit</label>
+                            <select id="to-unit">
+                                <option value="feet">Feet</option>
+                                <option value="meters">Meters</option>
+                                <option value="inches">Inches</option>
+                                <option value="miles">Miles</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="value">Value to Convert</label>
+                            <input type="number" id="value" placeholder="Enter value" value="100">
+                        </div>
+                    </div>
+                    
+                    <div class="calc-buttons">
+                        <button class="calc-btn btn-primary" id="calculate-conversion">Convert</button>
+                        <button class="calc-btn btn-secondary" id="reset-conversion">Reset</button>
+                    </div>
+                    
+                    <div class="calc-result">
+                        <div class="result-title">Conversion Result</div>
+                        <div class="result-value" id="conversion-result">328.08 Feet</div>
+                        <div id="conversion-detail">100 Meters = 328.08 Feet</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="popular-calculators">
+                <h3>Most Popular Calculators</h3>
+                <ul class="calc-list">
+                    <li><a href="#"><i class="fas fa-calculator"></i> Mortgage Calculator</a></li>
+                    <li><a href="#"><i class="fas fa-calculator"></i> Compound Interest</a></li>
+                    <li><a href="#"><i class="fas fa-calculator"></i> Tip Calculator</a></li>
+                    <li><a href="#"><i class="fas fa-calculator"></i> Percentage Calculator</a></li>
+                    <li><a href="#"><i class="fas fa-calculator"></i> GPA Calculator</a></li>
+                    <li><a href="#"><i class="fas fa-calculator"></i> Retirement Planner</a></li>
+                    <li><a href="#"><i class="fas fa-calculator"></i> Car Loan Calculator</a></li>
+                    <li><a href="#"><i class="fas fa-calculator"></i> Calorie Calculator</a></li>
+                </ul>
+            </div>
+            
+            <div class="recent-calculators">
+                <h3>Recently Used</h3>
+                <ul class="calc-list">
+                    <li><a href="#"><i class="fas fa-history"></i> BMI Calculator</a></li>
+                    <li><a href="#"><i class="fas fa-history"></i> Loan Calculator</a></li>
+                    <li><a href="#"><i class="fas fa-history"></i> Tax Calculator</a></li>
+                    <li><a href="#"><i class="fas fa-history"></i> Currency Converter</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Calculator Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Financial Calculators</a></li>
+                        <li><a href="#">Health Calculators</a></li>
+                        <li><a href="#">Math Calculators</a></li>
+                        <li><a href="#">Conversion Tools</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">How to Use</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Calculator.net Clone. This is a demonstration website for educational purposes.</p>
+                <p>Original Calculator.net website can be found at <a href="https://www.calculator.net" style="color:#3498db;">calculator.net</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and calculators
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.calculator').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Show corresponding calculator
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(`${tabId}-calc`).classList.add('active');
+            });
+        });
+        
+        // BMI Calculator
+        const bmiCalculateBtn = document.getElementById('calculate-bmi');
+        const bmiResetBtn = document.getElementById('reset-bmi');
+        const heightInput = document.getElementById('height');
+        const weightInput = document.getElementById('weight');
+        const ageInput = document.getElementById('age');
+        const genderInput = document.getElementById('gender');
+        const bmiResult = document.getElementById('bmi-result');
+        const bmiCategory = document.getElementById('bmi-category');
+        
+        function calculateBMI() {
+            const height = parseFloat(heightInput.value) / 100; // Convert cm to meters
+            const weight = parseFloat(weightInput.value);
+            
+            if (height > 0 && weight > 0) {
+                const bmi = weight / (height * height);
+                bmiResult.textContent = bmi.toFixed(2);
+                
+                // Determine BMI category
+                if (bmi < 18.5) {
+                    bmiCategory.textContent = "Underweight";
+                    bmiCategory.style.color = "#e74c3c";
+                } else if (bmi >= 18.5 && bmi < 25) {
+                    bmiCategory.textContent = "Normal weight";
+                    bmiCategory.style.color = "#2ecc71";
+                } else if (bmi >= 25 && bmi < 30) {
+                    bmiCategory.textContent = "Overweight";
+                    bmiCategory.style.color = "#f39c12";
+                } else {
+                    bmiCategory.textContent = "Obese";
+                    bmiCategory.style.color = "#e74c3c";
+                }
+            } else {
+                bmiResult.textContent = "Invalid input";
+                bmiCategory.textContent = "";
+            }
+        }
+        
+        bmiCalculateBtn.addEventListener('click', calculateBMI);
+        
+        bmiResetBtn.addEventListener('click', () => {
+            heightInput.value = "175";
+            weightInput.value = "70";
+            ageInput.value = "30";
+            genderInput.value = "male";
+            calculateBMI();
+        });
+        
+        // Loan Calculator
+        const loanCalculateBtn = document.getElementById('calculate-loan');
+        const loanResetBtn = document.getElementById('reset-loan');
+        const loanAmountInput = document.getElementById('loan-amount');
+        const interestRateInput = document.getElementById('interest-rate');
+        const loanTermInput = document.getElementById('loan-term');
+        const loanResult = document.getElementById('loan-result');
+        const totalInterest = document.getElementById('total-interest');
+        const totalPayment = document.getElementById('total-payment');
+        
+        function calculateLoan() {
+            const loanAmount = parseFloat(loanAmountInput.value);
+            const interestRate = parseFloat(interestRateInput.value) / 100 / 12; // Monthly interest rate
+            const loanTerm = parseFloat(loanTermInput.value) * 12; // Months
+            
+            if (loanAmount > 0 && interestRate >= 0 && loanTerm > 0) {
+                // Calculate monthly payment
+                const x = Math.pow(1 + interestRate, loanTerm);
+                const monthlyPayment = (loanAmount * x * interestRate) / (x - 1);
+                
+                // Calculate totals
+                const total = monthlyPayment * loanTerm;
+                const interest = total - loanAmount;
+                
+                loanResult.textContent = `$${monthlyPayment.toFixed(2)}`;
+                totalInterest.textContent = `$${interest.toFixed(2)}`;
+                totalPayment.textContent = `$${total.toFixed(2)}`;
+            } else {
+                loanResult.textContent = "Invalid input";
+                totalInterest.textContent = "$0.00";
+                totalPayment.textContent = "$0.00";
+            }
+        }
+        
+        loanCalculateBtn.addEventListener('click', calculateLoan);
+        
+        loanResetBtn.addEventListener('click', () => {
+            loanAmountInput.value = "25000";
+            interestRateInput.value = "5.5";
+            loanTermInput.value = "5";
+            calculateLoan();
+        });
+        
+        // Tax Calculator
+        const taxCalculateBtn = document.getElementById('calculate-tax');
+        const taxResetBtn = document.getElementById('reset-tax');
+        const incomeInput = document.getElementById('income');
+        const filingStatusInput = document.getElementById('filing-status');
+        const stateInput = document.getElementById('state');
+        const taxResult = document.getElementById('tax-result');
+        const taxRate = document.getElementById('tax-rate');
+        const afterTax = document.getElementById('after-tax');
+        
+        function calculateTax() {
+            const income = parseFloat(incomeInput.value);
+            
+            if (income > 0) {
+                // Simplified tax calculation (2023 brackets for single filer)
+                let tax = 0;
+                
+                if (income <= 11000) {
+                    tax = income * 0.10;
+                } else if (income <= 44725) {
+                    tax = 1100 + (income - 11000) * 0.12;
+                } else if (income <= 95375) {
+                    tax = 5147 + (income - 44725) * 0.22;
+                } else if (income <= 182100) {
+                    tax = 16290 + (income - 95375) * 0.24;
+                } else if (income <= 231250) {
+                    tax = 37104 + (income - 182100) * 0.32;
+                } else if (income <= 578125) {
+                    tax = 52832 + (income - 231250) * 0.35;
+                } else {
+                    tax = 174238.25 + (income - 578125) * 0.37;
+                }
+                
+                // Adjust based on filing status (simplified)
+                const status = filingStatusInput.value;
+                if (status === "married") tax *= 0.85;
+                if (status === "head") tax *= 0.9;
+                
+                // Add state tax (simplified)
+                const state = stateInput.value;
+                if (state === "ca") tax += income * 0.06;
+                if (state === "ny") tax += income * 0.065;
+                
+                const effectiveRate = (tax / income) * 100;
+                const afterTaxIncome = income - tax;
+                
+                taxResult.textContent = `$${tax.toFixed(2)}`;
+                taxRate.textContent = `${effectiveRate.toFixed(2)}%`;
+                afterTax.textContent = `$${afterTaxIncome.toFixed(2)}`;
+            } else {
+                taxResult.textContent = "Invalid input";
+                taxRate.textContent = "0%";
+                afterTax.textContent = "$0.00";
+            }
+        }
+        
+        taxCalculateBtn.addEventListener('click', calculateTax);
+        
+        taxResetBtn.addEventListener('click', () => {
+            incomeInput.value = "60000";
+            filingStatusInput.value = "single";
+            stateInput.value = "none";
+            calculateTax();
+        });
+        
+        // Conversion Calculator
+        const conversionCalculateBtn = document.getElementById('calculate-conversion');
+        const conversionResetBtn = document.getElementById('reset-conversion');
+        const conversionTypeInput = document.getElementById('conversion-type');
+        const fromUnitInput = document.getElementById('from-unit');
+        const toUnitInput = document.getElementById('to-unit');
+        const valueInput = document.getElementById('value');
+        const conversionResult = document.getElementById('conversion-result');
+        const conversionDetail = document.getElementById('conversion-detail');
+        
+        // Update unit options based on conversion type
+        conversionTypeInput.addEventListener('change', () => {
+            const type = conversionTypeInput.value;
+            let units = [];
+            
+            if (type === "length") {
+                units = ["meters", "feet", "inches", "miles", "kilometers", "yards"];
+            } else if (type === "weight") {
+                units = ["kilograms", "pounds", "ounces", "grams", "tons"];
+            } else if (type === "temperature") {
+                units = ["celsius", "fahrenheit", "kelvin"];
+            } else if (type === "volume") {
+                units = ["liters", "gallons", "milliliters", "cups", "pints"];
+            }
+            
+            // Clear current options
+            fromUnitInput.innerHTML = '';
+            toUnitInput.innerHTML = '';
+            
+            // Add new options
+            units.forEach(unit => {
+                const option1 = document.createElement('option');
+                option1.value = unit;
+                option1.textContent = unit.charAt(0).toUpperCase() + unit.slice(1);
+                fromUnitInput.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = unit;
+                option2.textContent = unit.charAt(0).toUpperCase() + unit.slice(1);
+                toUnitInput.appendChild(option2);
+            });
+            
+            // Set different default "to" unit
+            if (units.length > 1) {
+                toUnitInput.value = units[1];
+            }
+        });
+        
+        function calculateConversion() {
+            const value = parseFloat(valueInput.value);
+            const fromUnit = fromUnitInput.value;
+            const toUnit = toUnitInput.value;
+            
+            if (isNaN(value)) {
+                conversionResult.textContent = "Invalid input";
+                conversionDetail.textContent = "";
+                return;
+            }
+            
+            // Conversion factors (simplified)
+            let result = value;
+            
+            // Length conversions
+            if (fromUnit === "meters" && toUnit === "feet") result = value * 3.28084;
+            if (fromUnit === "feet" && toUnit === "meters") result = value / 3.28084;
+            if (fromUnit === "meters" && toUnit === "inches") result = value * 39.3701;
+            if (fromUnit === "inches" && toUnit === "meters") result = value / 39.3701;
+            if (fromUnit === "miles" && toUnit === "kilometers") result = value * 1.60934;
+            if (fromUnit === "kilometers" && toUnit === "miles") result = value / 1.60934;
+            
+            // Weight conversions
+            if (fromUnit === "kilograms" && toUnit === "pounds") result = value * 2.20462;
+            if (fromUnit === "pounds" && toUnit === "kilograms") result = value / 2.20462;
+            if (fromUnit === "grams" && toUnit === "ounces") result = value * 0.035274;
+            if (fromUnit === "ounces" && toUnit === "grams") result = value / 0.035274;
+            
+            // Temperature conversions
+            if (fromUnit === "celsius" && toUnit === "fahrenheit") result = (value * 9/5) + 32;
+            if (fromUnit === "fahrenheit" && toUnit === "celsius") result = (value - 32) * 5/9;
+            if (fromUnit === "celsius" && toUnit === "kelvin") result = value + 273.15;
+            if (fromUnit === "kelvin" && toUnit === "celsius") result = value - 273.15;
+            
+            conversionResult.textContent = `${result.toFixed(2)} ${toUnit.charAt(0).toUpperCase() + toUnit.slice(1)}`;
+            conversionDetail.textContent = `${value} ${fromUnit} = ${result.toFixed(2)} ${toUnit}`;
+        }
+        
+        conversionCalculateBtn.addEventListener('click', calculateConversion);
+        
+        conversionResetBtn.addEventListener('click', () => {
+            valueInput.value = "100";
+            conversionTypeInput.value = "length";
+            conversionTypeInput.dispatchEvent(new Event('change'));
+            calculateConversion();
+        });
+        
+        // Initialize calculators with default values
+        calculateBMI();
+        calculateLoan();
+        calculateTax();
+        calculateConversion();
+    </script>
+</body>
+</html>
